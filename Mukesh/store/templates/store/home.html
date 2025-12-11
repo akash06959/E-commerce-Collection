@@ -1,0 +1,49 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Home | WatchStore{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Timeless Elegance</h1>
+        <p>Discover our exclusive collection of premium timepieces.</p>
+        <a href="{% url 'store:product_list' %}" class="btn-cta">Shop Now</a>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Collections</h2>
+    <div class="category-grid">
+        {% for cat in categories %}
+        <a href="{% url 'store:product_list_by_category' cat.slug %}" class="cat-card">
+            <div class="cat-overlay"></div>
+            <h3>{{ cat.name }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">New Arrivals</h2>
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="{{ product.get_absolute_url }}">
+                <div class="card-img">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static 'images/placeholder.jpg' %}" alt="No Image">
+                    {% endif %}
+                </div>
+                <div class="card-info">
+                    <h3>{{ product.name }}</h3>
+                    <p class="price">${{ product.price }}</p>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

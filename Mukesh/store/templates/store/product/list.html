@@ -1,0 +1,60 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}{% if category %}{{ category.name }}{% else %}Shop{% endif %} | WatchStore{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section-title">
+        {% if category %}
+            {{ category.name }} Watches
+        {% else %}
+            All Watches
+        {% endif %}
+    </div>
+
+    <div class="shop-layout">
+        <aside class="sidebar">
+            <h3>Categories</h3>
+            <ul>
+                <li>
+                    <a href="{% url 'store:product_list' %}" class="{% if not category %}active{% endif %}">
+                        All Watches
+                    </a>
+                </li>
+                {% for c in categories %}
+                <li>
+                    <a href="{{ c.get_absolute_url }}" class="{% if category and category.slug == c.slug %}active{% endif %}">
+                        {{ c.name }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+
+        <div class="product-area">
+            <div class="product-grid">
+                {% for product in products %}
+                <div class="product-card">
+                    <a href="{{ product.get_absolute_url }}">
+                        <div class="card-img">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                <img src="{% static 'images/placeholder.jpg' %}" alt="Placeholder">
+                            {% endif %}
+                        </div>
+                        <div class="card-info">
+                            <h3>{{ product.name }}</h3>
+                            <p class="price">${{ product.price }}</p>
+                        </div>
+                    </a>
+                </div>
+                {% empty %}
+                <p>No products found in this category.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
