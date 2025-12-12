@@ -6,38 +6,41 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 const slides = [
+  // For Him — Light Stone background, Midnight button, Gold accents from the image
   {
     id: 1,
-    image: "https://images.pexels.com/photos/3768005/pexels-photo-3768005.jpeg?cs=srgb&dl=pexels-willoworld-3768005.jpg&fm=jpg",
-    title: "Mens Fashion",
-    subtitle: "Functional streetwear engineered for the modern commute.",
+    image: "https://m.media-amazon.com/images/I/61B-SfifN6L._AC_UY1000_.jpg",
+    title: "Men's Wear",
+    subtitle: "Bold chronographs and precision builds for a premium statement.",
     cta: "Shop For Men",
     link: "/shop?gender=Men",
-    bgColor: "bg-slate-100",
-    textColor: "text-slate-900",
-    buttonColor: "bg-blue-900 hover:bg-blue-800"
+    bgColor: "bg-[#F0F0F2]",
+    textColor: "text-[#111111]",
+    buttonColor: "bg-[#111111] hover:bg-[#1B263B] text-white",
   },
+  // For Her — Cream background, Sage/Lavender button
   {
     id: 2,
-    image: "https://img.freepik.com/free-photo/three-young-beautiful-smiling-girls-trendy-summer-casual-dresses-sunglasses-sexy-carefree-women-posing_158538-4831.jpg?semt=ais_hybrid&w=740&q=80",
-    title: "Summer 2025",
-    subtitle: "Lightweight fabrics and bold cuts designed for the heat.",
+    image: "https://www.carlington.in/cdn/shop/files/Carlington_elite_analog_ladies_watch_CT_2008_silver.jpg?v=1696689717&width=800",
+    title: "Women's Wear",
+    subtitle: "Airy silhouettes and soft metallics for effortless elegance.",
     cta: "Shop For Women",
     link: "/shop?gender=Women",
-    bgColor: "bg-cyan-50",
-    textColor: "text-cyan-950",
-    buttonColor: "bg-cyan-600 hover:bg-cyan-500"
+    bgColor: "bg-[#FDFBF7]",
+    textColor: "text-[#333333]",
+    buttonColor: "bg-[#7C9A92] hover:bg-[#6e8b84] text-white",
   },
+  // Active / Essentials — Pale lilac background, Cyber Yellow button
   {
     id: 3,
-    image: "https://images.pexels.com/photos/380782/pexels-photo-380782.jpeg?cs=srgb&dl=pexels-bemistermister-380782.jpg&fm=jpg",
-    title: "Essentials",
-    subtitle: "Elevate your daily carry with premium leather accents.",
-    cta: "Shop Accessories",
-    link: "/shop?category=Accessories",
-    bgColor: "bg-slate-100",
-    textColor: "text-slate-900",
-    buttonColor: "bg-slate-900 hover:bg-slate-800"
+    image: "https://www.carlington.in/cdn/shop/products/CT_9121_Black_1.webp?v=1708177289&width=2048",
+    title: "Kids Wear",
+    subtitle: "Play-ready looks with bright energy for every sprint and spin.",
+    cta: "Shop For Kids",
+    link: "/shop?gender=Kids",
+    bgColor: "bg-[#F3E5F5]",
+    textColor: "text-[#4A148C]",
+    buttonColor: "bg-[#FFD600] hover:bg-[#f5c800] text-black",
   },
 ]
 
@@ -117,12 +120,10 @@ export default function HeroCarousel() {
                 transition={{ duration: 1.2, ease: [0.25, 1, 0.5, 1] }} 
                 className="absolute inset-0 w-full h-full" 
               >
-                {/* UPDATED: Added mask-image classes to fade edges */}
                 <img
                   src={slides[currentIndex].image}
                   alt={slides[currentIndex].title}
-                  // Mobile: fade top edge. Desktop: fade left edge.
-                  className="h-full w-full object-contain lg:object-cover object-center [mask-image:linear-gradient(to_bottom,transparent,black_15%)] lg:[mask-image:linear-gradient(to_right,transparent,black_20%)]"
+                  className="h-full w-full object-cover object-center"
                 />
               </motion.div>
             </AnimatePresence>

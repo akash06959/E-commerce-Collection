@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { products } from "@/data/products";
 import { useCart } from '@/context/CartContext'
-import { Star, Heart, Share2, Truck, ShieldCheck, ArrowLeft, Minus, Plus, ShoppingBag, Check } from 'lucide-react'
+import { Star, Heart, Share2, Truck, ShieldCheck, ArrowLeft, Minus, Plus, ShoppingBag } from 'lucide-react'
 import Link from "next/link";
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner' // ADDED: Import toast
@@ -14,20 +14,11 @@ export default function ProductDetailsPage({ params }: { params: { id: string } 
   
   const product = products.find((p) => p.id === parseInt(params.id));
 
-  // Safe defaults for hooks (must be called before return)
-  const availableColors = product?.colorImages ? Object.keys(product.colorImages) : []
-  const defaultColor = availableColors[0] || ''
-  const defaultImage = (product?.colorImages && product.colorImages[availableColors[0]]) || product?.image || ''
-
   const [quantity, setQuantity] = useState(1)
-  const [selectedSize, setSelectedSize] = useState('M')
-  const [selectedColor, setSelectedColor] = useState(defaultColor)
-  const [selectedImage, setSelectedImage] = useState(defaultImage)
+  const [selectedImage] = useState(product?.image || '')
   const [activeTab, setActiveTab] = useState<'description' | 'reviews' | 'shipping'>('description')
 
   if (!product) return <div className="min-h-[50vh] flex items-center justify-center">Product not found</div>;
-
-  const sizes = ['S', 'M', 'L', 'XL', 'XXL']
 
   const relatedProducts = products
     .filter(p => p.category === product.category && p.id !== product.id)
@@ -52,32 +43,6 @@ export default function ProductDetailsPage({ params }: { params: { id: string } 
       duration: 1500
     });
     setTimeout(() => router.push('/checkout'), 1500); 
-  }
-
-  const handleColorSelect = (color: string) => {
-    setSelectedColor(color)
-    if (product.colorImages && product.colorImages[color]) {
-      setSelectedImage(product.colorImages[color])
-    }
-  }
-
-  const getColorClass = (colorName: string) => {
-    const map: Record<string, string> = {
-      'White': 'bg-white border-gray-200',
-      'Black': 'bg-black border-black',
-      'Navy': 'bg-blue-900 border-blue-900',
-      'Blue': 'bg-blue-600 border-blue-600',
-      'Red': 'bg-red-600 border-red-600',
-      'Grey': 'bg-gray-500 border-gray-500',
-      'Silver': 'bg-gray-300 border-gray-300',
-      'Gold': 'bg-yellow-500 border-yellow-500',
-      'Tan': 'bg-amber-200 border-amber-200',
-      'Brown': 'bg-amber-800 border-amber-800',
-      'Pink': 'bg-pink-400 border-pink-400',
-      'Light Blue': 'bg-sky-300 border-sky-300',
-      'Green': 'bg-green-600 border-green-600'
-    }
-    return map[colorName] || 'bg-gray-200 border-gray-200'
   }
 
   return (
@@ -132,43 +97,7 @@ export default function ProductDetailsPage({ params }: { params: { id: string } 
                     </div>
                     <div className="h-px bg-gray-100 w-full mb-8"></div>
 
-                    <div className="space-y-6 mb-8">
-                        <div>
-                            <span className="text-sm font-bold text-gray-900 mb-3 block">Color: <span className="font-normal text-gray-500">{selectedColor}</span></span>
-                            <div className="flex gap-3">
-                                {availableColors.map((colorName) => (
-                                    <button 
-                                        key={colorName}
-                                        onClick={() => handleColorSelect(colorName)}
-                                        className={`w-10 h-10 rounded-full border-2 flex items-center justify-center ${getColorClass(colorName)} ${selectedColor === colorName ? 'ring-2 ring-offset-2 ring-black' : ''}`}
-                                        title={colorName}
-                                    >
-                                        {selectedColor === colorName && <Check size={16} className={['White', 'Silver', 'Tan', 'Light Blue'].includes(colorName) ? 'text-black' : 'text-white'} />}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div>
-                            <div className="flex justify-between mb-3">
-                                <span className="text-sm font-bold text-gray-900">Size: <span className="font-normal text-gray-500">{selectedSize}</span></span>
-                                <span className="text-xs font-bold text-indigo-600 underline cursor-pointer">Size Chart</span>
-                            </div>
-                            <div className="flex flex-wrap gap-3">
-                                {sizes.map((s) => (
-                                    <button 
-                                        key={s}
-                                        onClick={() => setSelectedSize(s)}
-                                        className={`w-12 h-10 rounded-lg text-sm font-bold border transition-all ${
-                                            selectedSize === s ? 'bg-black text-white border-black' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'
-                                        }`}
-                                    >
-                                        {s}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
+                    <div className="mb-8" />
 
                     <div className="flex flex-col sm:flex-row gap-4 mb-8">
                         <div className="inline-flex items-center border border-gray-300 rounded-full h-14 w-full sm:w-32">

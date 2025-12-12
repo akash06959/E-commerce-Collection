@@ -8,7 +8,7 @@ import FilterSidebar from '@/components/FilterSidebar'
 import { Filter, X, Search } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-type GenderTab = 'Men' | 'Women'
+type GenderTab = 'Men' | 'Women' | 'Kids'
 
 function ShopContent() {
   const searchParams = useSearchParams()
@@ -22,7 +22,7 @@ function ShopContent() {
   const [price, setPrice] = useState(1000)
   const [showFilters, setShowFilters] = useState(false)
 
-  const categories = ['Shirts', 'Jeans', 'Accessories', 'Shoes']
+  const categories = ['Casual Wear', 'Sport wear', 'Retro Edition', 'Limited Edition']
 
   // --- FILTER LOGIC ---
   const runFilter = (
@@ -52,7 +52,7 @@ function ShopContent() {
     const urlGender = searchParams.get('gender')
 
     let currentGender = activeGender
-    if (urlGender === 'Men' || urlGender === 'Women') {
+    if (urlGender === 'Men' || urlGender === 'Women' || urlGender === 'Kids') {
       currentGender = urlGender as GenderTab
       setActiveGender(currentGender)
     }
@@ -100,7 +100,7 @@ function ShopContent() {
       {/* --- 1. SMOOTH GENDER TABS --- */}
       <div className="mb-10 flex justify-center">
         <div className="inline-flex relative bg-gray-100 p-1.5 rounded-full shadow-inner">
-          {['Men', 'Women'].map((tab) => (
+          {['Men', 'Women', 'Kids'].map((tab) => (
             <button
               key={tab}
               onClick={() => handleGenderChange(tab as GenderTab)}

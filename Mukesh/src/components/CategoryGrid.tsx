@@ -6,24 +6,24 @@ import { ArrowRight } from 'lucide-react'
 
 const categories = [
   { 
-    name: 'Shirts', 
-    image: '/images/shirts-category.webp', 
-    link: '/shop?category=Shirts',
+    name: 'Casual Wear', 
+    image: '/images/casual-category.avif', 
+    link: '/shop?category=Casual%20Wear',
   },
   { 
-    name: 'Jeans', 
-    image: '/images/jeans-category.webp', 
-    link: '/shop?category=Jeans',
+    name: 'Sport wear', 
+    image: '/images/sports-category.jpg', 
+    link: '/shop?category=Sport%20wear',
   },
   { 
-    name: 'Accessories', 
-    image: '/images/accessories-category.jpg', 
-    link: '/shop?category=Accessories',
+    name: 'Retro Edition', 
+    image: '/images/retro-category.webp', 
+    link: '/shop?category=Retro%20Edition',
   },
   { 
-    name: 'Shoes', 
-    image: '/images/shoes-category.jpg', 
-    link: '/shop?category=Shoes',
+    name: 'Limited Edition', 
+    image: '/images/limited-category.avif', 
+    link: '/shop?category=Limited%20Edition',
   },
 ]
 
@@ -89,7 +89,7 @@ export default function CategoryGrid() {
                       {cat.name}
                     </h3>
                     <div className="flex items-center gap-2 overflow-hidden max-h-0 opacity-0 transition-all duration-500 group-hover:max-h-10 group-hover:opacity-100">
-                      <span className="text-gray-300 font-medium text-sm">Shop Now</span>
+                      <span className="text-gray-300 font-medium text-sm">Explore</span>
                       <ArrowRight className="w-4 h-4 text-white" />
                     </div>
                   </div>

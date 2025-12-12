@@ -4,7 +4,7 @@ A modern e-commerce application built with Next.js 14, TypeScript, and Tailwind 
 
 ## Features
 
-- 🛍️ **Product Catalog**: Browse 12 products across 4 categories
+- 🛍️ **Product Catalog**: Browse 12 watches across 4 collections
 - 🔍 **Search & Filter**: Filter by category and price range
 - 🛒 **Shopping Cart**: Add, remove, and update cart items
 - 💳 **Checkout**: Complete checkout process with form validation
@@ -25,15 +25,7 @@ npm --version
 
 ## Installation & Setup Steps
 
-### Step 1: Navigate to Project Directory
-
-Open your terminal/command prompt and navigate to the project folder:
-
-```bash
-cd FUTURE_FS_02-main
-```
-
-### Step 2: Install Dependencies
+### Step 1: Install Dependencies
 
 Install all required packages using npm:
 
@@ -83,7 +75,7 @@ The application should now be running!
 ## Project Structure
 
 ```
-FUTURE_FS_02-main/
+.
 ├── src/
 │   ├── app/              # Next.js App Router pages
 │   │   ├── page.tsx      # Home page
@@ -143,16 +135,16 @@ npm run build
 
 ## Product Categories
 
-- **Headphones** (3 products)
-- **Wearables** (3 products)
-- **Cameras** (3 products)
-- **Accessories** (3 products)
+- **Casual Wear**
+- **Sport wear**
+- **Retro Edition**
+- **Limited Edition**
 
 ## Notes
 
-- Product images are loaded from Unsplash (placeholder URLs)
-- Cart data is stored in browser localStorage
-- No backend/database required for this demo
+- Product images are sourced from manufacturer/retail listings.
+- Cart data is stored in browser localStorage.
+- No backend/database required for this demo.
 
 ## License
 
