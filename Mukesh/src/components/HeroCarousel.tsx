@@ -30,18 +30,7 @@ const slides = [
     textColor: "text-[#333333]",
     buttonColor: "bg-[#7C9A92] hover:bg-[#6e8b84] text-white",
   },
-  // Active / Essentials — Pale lilac background, Cyber Yellow button
-  {
-    id: 3,
-    image: "https://www.carlington.in/cdn/shop/products/CT_9121_Black_1.webp?v=1708177289&width=2048",
-    title: "Kids Wear",
-    subtitle: "Play-ready looks with bright energy for every sprint and spin.",
-    cta: "Shop For Kids",
-    link: "/shop?gender=Kids",
-    bgColor: "bg-[#F3E5F5]",
-    textColor: "text-[#4A148C]",
-    buttonColor: "bg-[#FFD600] hover:bg-[#f5c800] text-black",
-  },
+  
 ]
 
 export default function HeroCarousel() {
