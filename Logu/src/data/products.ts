@@ -11,285 +11,156 @@ export interface Product {
     count: number;
   };
   colorImages: {
-    [key: string]: string 
+    [key: string]: string
   };
 }
 
 export const products: Product[] = [
-  // Men's Shirts
+  // Sarees
   {
     id: 1,
-    name: "Casual Tees",
-    price: 29.99,
-    category: "Shirts",
-    gender: "Men",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80",
-    description: "Premium heavyweight cotton t-shirt. A wardrobe staple.",
-    rating: { rate: 4.8, count: 420 },
+    name: "Banarasi Silk Saree",
+    price: 199.99,
+    category: "Sarees",
+    gender: "Women",
+    image: "https://mahavirs.com/cdn/shop/files/768424E9-D5D4-4479-BC8A-DD5AB2536BDC.jpg?v=1735049257&width=3024",
+    description: "Authentic Banarasi silk saree with intricate gold zari work, perfect for weddings.",
+    rating: { rate: 4.9, count: 120 },
     colorImages: {
-      'White': 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80',
-      'Black': 'https://www.altart.in/cdn/shop/files/BlackOversizedPlainT-ShirtForMenFrontSide.png?v=1762796495&width=990', 
-      'Navy': 'https://muselot.in/cdn/shop/products/muselot_s-plaint-shirtformeninnavybluecolor_2048x.jpg?v=1658089941'
+      'Red': 'https://mahavirs.com/cdn/shop/files/768424E9-D5D4-4479-BC8A-DD5AB2536BDC.jpg?v=1735049257&width=3024',
+      'Blue': 'https://shadesofbenares.com/cdn/shop/files/Photoroom_20241224_144547.jpg?v=1735309960'
     }
   },
   {
     id: 2,
-    name: "Casual Shirts",
-    price: 59.99,
-    category: "Shirts",
-    gender: "Men",
-    image: "https://imagescdn.thecollective.in/img/app/product/1/1059337-15452287.jpg?asp=true&crop=700&auto=format",
-    description: "Crisp white oxford shirt, perfect for smart-casual looks.",
-    rating: { rate: 4.6, count: 180 },
+    name: "Kanjivaram Saree",
+    price: 249.99,
+    category: "Sarees",
+    gender: "Women",
+    image: "https://www.zilikaa.com/cdn/shop/files/I-03_3fdea110-e260-49a4-9a77-3e99840a4756.jpg?v=1729332879",
+    description: "Traditional Kanjivaram saree famous for its durability and shine.",
+    rating: { rate: 4.8, count: 95 },
     colorImages: {
-      'White': 'https://roseborn.com/cdn/shop/files/shirt9_1.png?v=1727688283&width=1445',
-      'Blue': 'https://imagescdn.thecollective.in/img/app/product/1/1059337-15452287.jpg?asp=true&crop=700&auto=format',
-      'Pink': 'https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/C52122s4.jpg?im=Resize,width=750'
+      'Gold': 'https://www.zilikaa.com/cdn/shop/files/I-03_3fdea110-e260-49a4-9a77-3e99840a4756.jpg?v=1729332879',
+      'Green': 'https://sudathi.com/cdn/shop/files/3743S107_1.jpg?v=1756403293'
     }
   },
   {
     id: 3,
-    name: "Polo Shirt",
-    price: 49.99,
-    category: "Shirts",
-    gender: "Men",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80",
-    description: "Classic polo shirt in premium cotton blend.",
-    rating: { rate: 4.7, count: 320 },
+    name: "Georgette Floral Saree",
+    price: 89.99,
+    category: "Sarees",
+    gender: "Women",
+    image: "https://www.vishalprints.in/cdn/shop/files/SUHANA-48812-01_4bcc5c68-810d-4664-992d-07a8b3326ce7.jpg?v=1719113125",
+    description: "Lightweight georgette saree with elegant floral prints for casual events.",
+    rating: { rate: 4.6, count: 210 },
     colorImages: {
-      'Navy': 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80',
-      'White': 'https://www.altart.in/cdn/shop/files/BlackOversizedPlainT-ShirtForMenFrontSide.png?v=1762796495&width=990',
-      'Grey': 'https://muselot.in/cdn/shop/products/muselot_s-plaint-shirtformeninnavybluecolor_2048x.jpg?v=1658089941'
+      'Pink': 'https://www.vishalprints.in/cdn/shop/files/SUHANA-48812-01_4bcc5c68-810d-4664-992d-07a8b3326ce7.jpg?v=1719113125',
+      'Yellow': 'https://www.soch.com/media/catalog/product/s/r/srevemb101546a_04_1.jpg'
     }
   },
+
+  // Kurtas (Women)
   {
     id: 4,
-    name: "Hoodie",
-    price: 69.99,
-    category: "Shirts",
-    gender: "Men",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80",
-    description: "Comfortable hoodie perfect for casual wear.",
-    rating: { rate: 4.6, count: 280 },
+    name: "Anarkali Kurta Set",
+    price: 129.99,
+    category: "Kurtas",
+    gender: "Women",
+    image: "https://www.inweaveindia.com/cdn/shop/files/6453679098334_1_1500x2000.jpg?v=1742402433",
+    description: "Flowing Anarkali kurta with churidar and dupatta.",
+    rating: { rate: 4.7, count: 180 },
     colorImages: {
-      'Black': 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80',
-      'Grey': 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80',
-      'Navy': 'https://muselot.in/cdn/shop/products/muselot_s-plaint-shirtformeninnavybluecolor_2048x.jpg?v=1658089941'
+      'White': 'https://www.inweaveindia.com/cdn/shop/files/6453679098334_1_1500x2000.jpg?v=1742402433',
+      'Pink': 'https://www.truebrowns.com/cdn/shop/files/1_1a4fdf1a-6a61-48f4-9796-3a16c124c53a.jpg?v=1758481101&width=2500'
     }
   },
-  // Men's Jeans
   {
     id: 5,
-    name: "Denim Jeans",
-    price: 79.99,
-    category: "Jeans",
-    gender: "Men",
-    image: "https://theclothingfactory.in/cdn/shop/files/TCF17-10-2472966CINES092.jpg?v=1730703048",
-    description: "Classic straight leg denim with a vintage light wash.",
-    rating: { rate: 4.7, count: 250 },
+    name: "Design Block Print Kurta",
+    price: 59.99,
+    category: "Kurtas",
+    gender: "Women",
+    image: "https://sutraclothing.in/cdn/shop/files/IMG_5026.webp?v=1718183369&width=2048",
+    description: "Contemporary block print kurta in breathable cotton.",
+    rating: { rate: 4.5, count: 240 },
     colorImages: {
-      'Blue': 'https://theclothingfactory.in/cdn/shop/files/TCF17-10-2472966CINES092.jpg?v=1730703048',
-      'Black': 'https://tigc.in/cdn/shop/files/compress_men-solid-jeans-0923-361vtstdnm-08-dark-grey__1.jpg?v=1737626541',
-      'Grey': 'https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/C24103s.jpg?im=Resize,width=750'
+      'Blue': 'https://sutraclothing.in/cdn/shop/files/IMG_5026.webp?v=1718183369&width=2048',
+      'Red': 'https://d2x02matzb08hy.cloudfront.net/img/clothing/hero_image/781230863/KI-1109.jpg'
     }
   },
+
+  // Lehengas
   {
     id: 6,
-    name: "Slim Fit Jeans",
-    price: 85.00,
-    category: "Jeans",
-    gender: "Men",
-    image: "https://tigc.in/cdn/shop/files/compress_men-solid-jeans-0923-361vtstdnm-08-dark-grey__1.jpg?v=1737626541",
-    description: "Modern slim fit jeans with stretch comfort.",
-    rating: { rate: 4.8, count: 190 },
+    name: "Bridal Velvet Lehenga",
+    price: 499.99,
+    category: "Lehengas",
+    gender: "Women",
+    image: "https://assets0.mirraw.com/images/13543356/image_original_zoom.jpeg?1758728015",
+    description: "Exquisite velvet lehenga with heavy zardosi work for the bride.",
+    rating: { rate: 5.0, count: 60 },
     colorImages: {
-      'Black': 'https://tigc.in/cdn/shop/files/compress_men-solid-jeans-0923-361vtstdnm-08-dark-grey__1.jpg?v=1737626541',
-      'Blue': 'https://theclothingfactory.in/cdn/shop/files/TCF17-10-2472966CINES092.jpg?v=1730703048',
-      'Grey': 'https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/C24103s.jpg?im=Resize,width=750'
+      'Maroon': 'https://assets0.mirraw.com/images/13543356/image_original_zoom.jpeg?1758728015',
+      'Red': 'https://shobitam.in/cdn/shop/files/MKJ_7441.jpg?v=1756203720'
     }
   },
   {
     id: 7,
-    name: "Relaxed Fit Jeans",
-    price: 75.00,
-    category: "Jeans",
-    gender: "Men",
-    image: "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/C24103s.jpg?im=Resize,width=750",
-    description: "Comfortable relaxed fit jeans for everyday wear.",
-    rating: { rate: 4.5, count: 210 },
+    name: "Floral Silk Lehenga",
+    price: 299.99,
+    category: "Lehengas",
+    gender: "Women",
+    image: "https://clothsvilla.com/cdn/shop/products/7513-A_1000x.jpg?v=1672410586",
+    description: "Modern silk lehenga with pastel floral prints.",
+    rating: { rate: 4.8, count: 85 },
     colorImages: {
-      'Grey': 'https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/C24103s.jpg?im=Resize,width=750',
-      'Blue': 'https://theclothingfactory.in/cdn/shop/files/TCF17-10-2472966CINES092.jpg?v=1730703048',
-      'Black': 'https://tigc.in/cdn/shop/files/compress_men-solid-jeans-0923-361vtstdnm-08-dark-grey__1.jpg?v=1737626541'
+      'Pink': 'https://clothsvilla.com/cdn/shop/products/7513-A_1000x.jpg?v=1672410586',
+      'Peach': 'https://aditiguptaofficial.com/cdn/shop/files/custom_resized_f4c37d89-b8f1-42b.jpg?v=1683616087&width=2048'
     }
   },
-  // Women's Shirts
+
+  // Sherwanis / Men's Ethnic
   {
     id: 8,
-    name: "Crop Tops",
-    price: 45.00,
-    category: "Shirts",
-    gender: "Women",
-    image: "https://www.bitterlime.in/cdn/shop/products/1_789f9b49-b9b6-42ed-a42a-da69f20e5c67.jpg?v=1675155100",
-    description: "Stylish crop top perfect for casual and party wear.",
-    rating: { rate: 4.5, count: 310 },
+    name: "Royal Cream Sherwani",
+    price: 349.99,
+    category: "Sherwanis",
+    gender: "Men",
+    image: "https://manyavar.scene7.com/is/image/manyavar/ODES1101_302-Cream_101.1247_24-06-2024-22-27-2:650x900?&dpr=on,2",
+    description: "Hand-embroidered cream sherwani set for the groom.",
+    rating: { rate: 4.9, count: 75 },
     colorImages: {
-      'Blue': 'https://www.bitterlime.in/cdn/shop/products/1_789f9b49-b9b6-42ed-a42a-da69f20e5c67.jpg?v=1675155100',
-      'White': 'https://ishinfashions.com/cdn/shop/products/Topitf-19037_3.jpg?v=1650287137&width=1080',
-      'Red': 'https://neonstreet.co.in/cdn/shop/files/mockup-of-a-crop-top-ringer-t-shirt-27737_12.png?v=1744046650&width=1445'
+      'Cream': 'https://manyavar.scene7.com/is/image/manyavar/ODES1101_302-Cream_101.1247_24-06-2024-22-27-2:650x900?&dpr=on,2',
+      'Gold': 'https://bharatreshma.com/cdn/shop/files/IMGL4076.jpg?v=1728978343'
     }
   },
   {
     id: 9,
-    name: "Blouse",
-    price: 55.00,
-    category: "Shirts",
-    gender: "Women",
-    image: "https://ishinfashions.com/cdn/shop/products/Topitf-19037_3.jpg?v=1650287137&width=1080",
-    description: "Elegant blouse suitable for office or evening wear.",
-    rating: { rate: 4.6, count: 240 },
+    name: "Classic Silk Kurta Pajama",
+    price: 79.99,
+    category: "Kurtas",
+    gender: "Men",
+    image: "https://pictures.kartmax.in/live/inside/800x800/sites/9s145MyZrWdIAwpU0JYS/product-images/classic_white_kurta_suit_for_festive_17027949131689_g(1).jpg",
+    description: "Simple yet elegant silk kurta pajama for festivals.",
+    rating: { rate: 4.6, count: 150 },
     colorImages: {
-      'White': 'https://ishinfashions.com/cdn/shop/products/Topitf-19037_3.jpg?v=1650287137&width=1080',
-      'Blue': 'https://www.bitterlime.in/cdn/shop/products/1_789f9b49-b9b6-42ed-a42a-da69f20e5c67.jpg?v=1675155100',
-      'Pink': 'https://neonstreet.co.in/cdn/shop/files/mockup-of-a-crop-top-ringer-t-shirt-27737_12.png?v=1744046650&width=1445'
+      'White': 'https://pictures.kartmax.in/live/inside/800x800/sites/9s145MyZrWdIAwpU0JYS/product-images/classic_white_kurta_suit_for_festive_17027949131689_g(1).jpg',
+      'Yellow': 'https://ik.imagekit.io/4sjmoqtje/tr:c-at_max/cdn/shop/files/yellow-silk-kurta-jacket-set-for-men-with-zardosi-hand-embroidery-sg342296-1.jpg?v=1758172774&w=1000'
     }
   },
   {
     id: 10,
-    name: "T-Shirt",
-    price: 35.00,
-    category: "Shirts",
-    gender: "Women",
-    image: "https://neonstreet.co.in/cdn/shop/files/mockup-of-a-crop-top-ringer-t-shirt-27737_12.png?v=1744046650&width=1445",
-    description: "Comfortable cotton t-shirt in various colors.",
-    rating: { rate: 4.4, count: 380 },
-    colorImages: {
-      'Red': 'https://neonstreet.co.in/cdn/shop/files/mockup-of-a-crop-top-ringer-t-shirt-27737_12.png?v=1744046650&width=1445',
-      'White': 'https://ishinfashions.com/cdn/shop/products/Topitf-19037_3.jpg?v=1650287137&width=1080',
-      'Blue': 'https://www.bitterlime.in/cdn/shop/products/1_789f9b49-b9b6-42ed-a42a-da69f20e5c67.jpg?v=1675155100'
-    }
-  },
-  {
-    id: 11,
-    name: "Sweatshirt",
-    price: 65.00,
-    category: "Shirts",
-    gender: "Women",
-    image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&q=80",
-    description: "Cozy sweatshirt for relaxed comfort.",
-    rating: { rate: 4.7, count: 290 },
-    colorImages: {
-      'Pink': 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&q=80',
-      'Grey': 'https://ishinfashions.com/cdn/shop/products/Topitf-19037_3.jpg?v=1650287137&width=1080',
-      'Black': 'https://www.bitterlime.in/cdn/shop/products/1_789f9b49-b9b6-42ed-a42a-da69f20e5c67.jpg?v=1675155100'
-    }
-  },
-  // Women's Jeans
-  {
-    id: 12,
-    name: "Skinny Jeans",
-    price: 55.50,
-    category: "Jeans",
-    gender: "Women",
-    image: "https://m.media-amazon.com/images/I/71DKXNucXJL._AC_UY1100_.jpg",
-    description: "Form-fitting high-waist jeans with comfortable stretch.",
-    rating: { rate: 4.4, count: 340 },
-    colorImages: {
-      'Blue': 'https://m.media-amazon.com/images/I/71DKXNucXJL._AC_UY1100_.jpg',
-      'Black': 'https://assets.ajio.com/medias/sys_master/root/20241204/E0Kt/675070790f47f80c87d5cc77/-473Wx593H-442705256-black-MODEL.jpg',
-      'White': 'https://m.media-amazon.com/images/I/81W6Z2Xsn-L._AC_UY1100_.jpg'
-    }
-  },
-  {
-    id: 13,
-    name: "Loose Fit Jeans",
-    price: 65.00,
-    category: "Jeans",
-    gender: "Women",
-    image: "https://www.jiomart.com/images/product/original/rvxierv5cn/ice-blue-stonewash-high-rise-straight-fit-boyfriend-jeans-1205-26-ice-blue-product-images-rvxierv5cn-0-202308122112.jpg?im=Resize=(1000,1000)",
-    description: "Relaxed fit denim for an effortless casual look.",
-    rating: { rate: 4.5, count: 180 },
-    colorImages: {
-      'Blue': 'https://www.jiomart.com/images/product/original/rvxierv5cn/ice-blue-stonewash-high-rise-straight-fit-boyfriend-jeans-1205-26-ice-blue-product-images-rvxierv5cn-0-202308122112.jpg?im=Resize=(1000,1000)',
-      'Black': 'https://www.jiomart.com/images/product/original/rvpnn5mxse/guti-womens-high-rise-ankle-length-black-boyfriend-jeans-product-images-rvpnn5mxse-0-202209070213.jpg?im=Resize=(500,630)',
-      'Light Blue': 'https://images.unsplash.com/photo-1475178626620-a4d074967452?w=800&q=80'
-    }
-  },
-  {
-    id: 14,
-    name: "Straight Leg Jeans",
-    price: 60.00,
-    category: "Jeans",
-    gender: "Women",
-    image: "https://assets.ajio.com/medias/sys_master/root/20241204/E0Kt/675070790f47f80c87d5cc77/-473Wx593H-442705256-black-MODEL.jpg",
-    description: "Classic straight leg jeans with modern fit.",
-    rating: { rate: 4.6, count: 220 },
-    colorImages: {
-      'Black': 'https://assets.ajio.com/medias/sys_master/root/20241204/E0Kt/675070790f47f80c87d5cc77/-473Wx593H-442705256-black-MODEL.jpg',
-      'Blue': 'https://m.media-amazon.com/images/I/71DKXNucXJL._AC_UY1100_.jpg',
-      'Light Blue': 'https://images.unsplash.com/photo-1475178626620-a4d074967452?w=800&q=80'
-    }
-  },
-  // Kurtas
-  {
-    id: 15,
-    name: "Cotton Kurta",
-    price: 45.00,
-    category: "Kurtas",
+    name: "Indo-Western Sherwani",
+    price: 259.99,
+    category: "Sherwanis",
     gender: "Men",
-    image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&q=80",
-    description: "Comfortable cotton kurta perfect for casual and traditional occasions.",
-    rating: { rate: 4.7, count: 180 },
+    image: "https://www.sareespalace.com/image/cache/data/black-buttons-engagement-indo-western-sherwani-267346-1000x1375.jpg",
+    description: "Stylish Indo-western sherwani with asymmetric cut.",
+    rating: { rate: 4.7, count: 90 },
     colorImages: {
-      'White': 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&q=80',
-      'Beige': 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&q=80',
-      'Blue': 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&q=80'
-    }
-  },
-  {
-    id: 16,
-    name: "Designer Kurta",
-    price: 65.00,
-    category: "Kurtas",
-    gender: "Men",
-    image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&q=80",
-    description: "Elegant designer kurta with intricate patterns and premium fabric.",
-    rating: { rate: 4.8, count: 150 },
-    colorImages: {
-      'Navy': 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&q=80',
-      'Maroon': 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&q=80',
-      'Grey': 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&q=80'
-    }
-  },
-  // Skirts (Women only)
-  {
-    id: 17,
-    name: "A-Line Skirt",
-    price: 50.00,
-    category: "Skirts",
-    gender: "Women",
-    image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80",
-    description: "Classic A-line skirt that flatters all body types.",
-    rating: { rate: 4.6, count: 280 },
-    colorImages: {
-      'Black': 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80',
-      'Navy': 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80',
-      'Beige': 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80'
-    }
-  },
-  {
-    id: 18,
-    name: "Pleated Skirt",
-    price: 55.00,
-    category: "Skirts",
-    gender: "Women",
-    image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80",
-    description: "Stylish pleated skirt perfect for office and casual wear.",
-    rating: { rate: 4.5, count: 320 },
-    colorImages: {
-      'Grey': 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80',
-      'Black': 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80',
-      'White': 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80'
+      'Black': 'https://www.sareespalace.com/image/cache/data/black-buttons-engagement-indo-western-sherwani-267346-1000x1375.jpg',
+      'Navy': 'https://kisah.in/cdn/shop/files/KA-5585-7236-T306-01.jpg?v=1757058266&width=2160'
     }
   }
 ];

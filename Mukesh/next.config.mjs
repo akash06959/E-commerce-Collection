@@ -103,6 +103,27 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'img.freepik.com',
       },
+      // --- ADDED FOR AYURVEDIC PRODUCTS ---
+      {
+        protocol: 'https',
+        hostname: 'images-static.nykaa.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'thetribeconcepts.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.soilorigin.in',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.sothys.fr',
+      },
+      {
+        protocol: 'https',
+        hostname: 'd2p5rd30inmhrb.cloudfront.net',
+      },
     ],
   },
 };

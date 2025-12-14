@@ -16,24 +16,24 @@ const config: Config = {
       },
       colors: {
         brand: {
-          50: "#eef2ff",
-          100: "#e0e7ff",
-          200: "#c7d2fe",
-          300: "#a5b4fc",
-          400: "#818cf8",
-          500: "#6366f1",
-          600: "#4f46e5",
-          700: "#4338ca",
-          800: "#3730a3",
-          900: "#312e81",
+          50: "#fafaf9", // Stone 50
+          100: "#f5f5f4", // Stone 100
+          200: "#e7e5e4", // Stone 200
+          300: "#d6d3d1", // Stone 300
+          400: "#a8a29e", // Stone 400
+          500: "#78716c", // Stone 500
+          600: "#57534e", // Stone 600
+          700: "#44403c", // Stone 700
+          800: "#292524", // Stone 800
+          900: "#1c1917", // Stone 900
         },
         accent: {
-          400: "#fbbf24",
-          500: "#f59e0b",
-          600: "#d97706",
+          400: "#fb923c", // Orange 400 (Terracotta)
+          500: "#f97316", // Orange 500
+          600: "#ea580c", // Orange 600
         },
-        ink: "#111322",
-        graphite: "#1f2937",
+        ink: "#1c1917", // Warm Black
+        graphite: "#44403c", // Warm Dark Gray
       },
       boxShadow: {
         soft: "0 15px 40px rgba(15, 23, 42, 0.12)",

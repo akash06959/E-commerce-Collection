@@ -5,25 +5,25 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 const categories = [
-  { 
-    name: 'Shirts', 
-    image: '/images/shirts-category.webp', 
-    link: '/shop?category=Shirts',
+  {
+    name: 'Sarees',
+    image: '/images/saree-category.png',
+    link: '/shop?category=Sarees&gender=Women',
   },
-  { 
-    name: 'Jeans', 
-    image: '/images/jeans-category.webp', 
-    link: '/shop?category=Jeans',
+  {
+    name: 'Kurtas',
+    image: '/images/kurta-category.png',
+    link: '/shop?category=Kurtas&gender=Women',
   },
-  { 
-    name: 'Kurtas', 
-    image: 'https://cdn.shopaccino.com/nakhrali/products/53-12777262214958_m.jpg?v=630', 
-    link: '/shop?category=Kurtas',
+  {
+    name: 'Lehengas',
+    image: '/images/lehenga-category.png',
+    link: '/shop?category=Lehengas&gender=Women',
   },
-  { 
-    name: 'Skirts', 
-    image: 'https://assets.ajio.com/medias/sys_master/root/20240723/Wqxg/669f961f1d763220fa1151bd/-473Wx593H-467127406-multi-MODEL.jpg', 
-    link: '/shop?category=Skirts',
+  {
+    name: 'Sherwanis',
+    image: '/images/sherwani-category.png',
+    link: '/shop?category=Sherwanis&gender=Men',
   },
 ]
 
@@ -39,10 +39,10 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 30 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.6, ease: "easeOut" } 
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" }
   }
 }
 
@@ -50,7 +50,7 @@ export default function CategoryGrid() {
   return (
     <section className="py-12 bg-white">
       <div className="container mx-auto px-4 max-w-6xl">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -65,7 +65,7 @@ export default function CategoryGrid() {
           </p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -76,13 +76,13 @@ export default function CategoryGrid() {
             <motion.div key={cat.name} variants={itemVariants}>
               {/* Reduced size - aspect-[4/3] instead of square, smaller rounded corners */}
               <Link href={cat.link} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl shadow-md hover:shadow-xl transition-all duration-500">
-                <div 
+                <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110"
                   style={{ backgroundImage: `url(${cat.image})` }}
                 />
-                
+
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-90" />
-                
+
                 <div className="absolute inset-0 flex flex-col justify-end p-4">
                   <div className="transform transition-transform duration-500 group-hover:-translate-y-2">
                     <h3 className="text-white text-xl font-bold tracking-wide mb-1">

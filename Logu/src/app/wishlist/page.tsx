@@ -3,74 +3,102 @@
 import { useWishlist } from '@/context/WishlistContext'
 import { useCart } from '@/context/CartContext'
 import Link from 'next/link'
-import { Trash2, ShoppingBag } from 'lucide-react'
-import { toast } from 'sonner' // ADDED: Import toast
+import { Trash2, ShoppingBag, ArrowRight, HeartOff } from 'lucide-react'
+import { toast } from 'sonner'
 
 export default function WishlistPage() {
   const { wishlist, removeFromWishlist } = useWishlist()
   const { addToCart } = useCart()
 
-  // ADDED: Handler for notification on removal
   const handleRemove = (productId: number, productName: string) => {
     removeFromWishlist(productId);
-    toast.error(`Removed ${productName} from wishlist.`, { duration: 2000 });
+    toast.error('Removed from wishlist');
   }
 
-  // ADDED: Handler for moving to cart and notifying
   const handleAddToCartAndNotify = (product: any) => {
     addToCart(product);
-    // Remove from wishlist (optional, but standard UX for "Move to Cart")
-    removeFromWishlist(product.id); 
-    toast.success(`Moved ${product.name} to cart!`, { duration: 2500 });
+    removeFromWishlist(product.id);
+    toast.success('Moved to bag');
   }
 
   return (
-    <div className="container mx-auto px-4 py-12 mt-20 max-w-5xl">
-      <h1 className="text-3xl font-extrabold text-gray-900 mb-8">My Wishlist ({wishlist.length})</h1>
-
-      {wishlist.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-2xl border border-dashed border-gray-200">
-          <p className="text-gray-500 text-lg mb-4">Your wishlist is empty.</p>
-          <Link href="/shop" className="text-indigo-600 font-semibold hover:underline">
-            Go Shopping
-          </Link>
+    <div className="min-h-screen bg-stone-50 pt-32 pb-20 px-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div>
+            <p className="text-xs font-bold tracking-widest text-gray-400 uppercase mb-2">My Curated List</p>
+            <h1 className="text-5xl md:text-6xl font-serif text-brand-900 leading-tight">
+              Wishlist.
+            </h1>
+          </div>
+          <div className="h-px bg-gray-200 flex-1 mx-8 hidden md:block relative top-[-10px]"></div>
+          <p className="text-gray-500 font-medium whitespace-nowrap">
+            {wishlist.length} {wishlist.length === 1 ? 'Item' : 'Items'} Saved
+          </p>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {wishlist.map((product) => (
-            <div key={product.id} className="group relative bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all">
-              {/* Image */}
-              <div className="relative aspect-[4/3] bg-gray-100">
-                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                <button 
-                  // UPDATED: Use handler
-                  onClick={() => handleRemove(product.id, product.name)}
-                  className="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors shadow-sm"
-                  title="Remove"
+
+        {wishlist.length === 0 ? (
+          <div className="min-h-[50vh] flex flex-col items-center justify-center text-center">
+            <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center mb-6 shadow-sm">
+              <HeartOff className="text-gray-300" size={32} />
+            </div>
+            <h2 className="text-3xl font-serif text-gray-900 mb-4">It's empty here.</h2>
+            <p className="text-gray-500 max-w-md mb-8">
+              "The joy of dressing is an art." - John Galliano. Start curating your art collection now.
+            </p>
+            <Link href="/shop" className="group flex items-center gap-4 text-brand-900 font-bold border-b border-brand-900 pb-1 hover:text-brand-700 hover:border-brand-700 transition-all">
+              Explore Collection <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {wishlist.map((product) => (
+              <div key={product.id} className="group flex flex-col pt-12">
+                {/* Image Container with interesting offset/hover */}
+                <div className="relative aspect-[3/4] overflow-hidden bg-gray-200 mb-6">
+                  {/* Decorative number */}
+                  <span className="absolute -top-6 -left-2 text-9xl font-serif text-white opacity-0 group-hover:opacity-40 transition-opacity duration-500 z-10 select-none">
+                    {(product.id).toString().padStart(2, '0')}
+                  </span>
+
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 saturate-0 group-hover:saturate-100"
+                  />
+
+                  {/* Actions Overlay */}
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                    <button
+                      onClick={() => handleRemove(product.id, product.name)}
+                      className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-black hover:bg-black hover:text-white transition-colors"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Minimal Info */}
+                <div className="flex justify-between items-start">
+                  <div>
+                    <p className="text-xs font-bold tracking-widest text-gray-400 uppercase mb-1">{product.category}</p>
+                    <h3 className="text-xl font-serif text-brand-900 mb-2">{product.name}</h3>
+                    <p className="text-lg font-medium text-gray-900">${product.price}</p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => handleAddToCartAndNotify(product)}
+                  className="mt-6 w-full py-4 border border-brand-900 text-brand-900 font-bold uppercase tracking-widest text-xs hover:bg-brand-900 hover:text-white transition-all"
                 >
-                  <Trash2 size={18} />
+                  Add to Bag
                 </button>
               </div>
-
-              {/* Info */}
-              <div className="p-4">
-                <h3 className="font-semibold text-gray-900 truncate">{product.name}</h3>
-                <p className="text-gray-500 text-sm mb-4">{product.category}</p>
-                <div className="flex items-center justify-between">
-                  <span className="text-lg font-bold text-gray-900">${product.price}</span>
-                  <button 
-                    // UPDATED: Use handler
-                    onClick={() => handleAddToCartAndNotify(product)}
-                    className="flex items-center gap-2 bg-black text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-gray-800 transition-colors"
-                  >
-                    <ShoppingBag size={14} /> Add to Cart
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

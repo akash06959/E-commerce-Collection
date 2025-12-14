@@ -4,6 +4,7 @@ interface FilterSidebarProps {
   categories: string[]
   selectedCategories: string[]
   price: number
+  maxPrice?: number
   onCategoryChange: (category: string, isChecked: boolean) => void
   onPriceChange: (price: string) => void
 }
@@ -12,6 +13,7 @@ export default function FilterSidebar({
   categories,
   selectedCategories,
   price,
+  maxPrice = 1000,
   onCategoryChange,
   onPriceChange,
 }: FilterSidebarProps) {
@@ -77,15 +79,15 @@ export default function FilterSidebar({
         <input
           type="range"
           min="0"
-          max="1000"
-          step="10"
+          max={maxPrice}
+          step={maxPrice > 100 ? 10 : 1}
           value={price}
           onChange={(e) => onPriceChange(e.target.value)}
           className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 accent-indigo-600"
         />
         <div className="mt-2 flex justify-between text-xs font-medium text-gray-400">
           <span>$0</span>
-          <span>$1000+</span>
+          <span>${maxPrice}+</span>
         </div>
       </div>
     </div>

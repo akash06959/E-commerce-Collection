@@ -2,6 +2,7 @@
 
 import { Product } from '@/data/products'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ShoppingBag } from 'lucide-react'
 import { useCart } from '@/context/CartContext'
 
@@ -10,13 +11,16 @@ export default function ProductGridCard({ product }: { product: Product }) {
 
   return (
     <div className="group relative flex flex-col gap-3">
-      <Link href={`/product/${product.id}`} className="relative overflow-hidden rounded-2xl bg-gray-100 aspect-square">
-        <img
+      <Link href={`/product/${product.id}`} className="relative overflow-hidden rounded-2xl bg-gray-100 aspect-[4/3]">
+        <Image
           src={product.image}
           alt={product.name}
-          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          fill
+          sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          unoptimized
         />
-        
+
         <button
           onClick={(e) => {
             e.preventDefault();

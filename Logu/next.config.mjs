@@ -111,6 +111,86 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'cdn.shopaccino.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'mahavirs.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'shadesofbenares.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.zilikaa.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'sudathi.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.vishalprints.in',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.soch.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.inweaveindia.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.truebrowns.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'sutraclothing.in',
+      },
+      {
+        protocol: 'https',
+        hostname: 'd2x02matzb08hy.cloudfront.net',
+      },
+      {
+        protocol: 'https',
+        hostname: 'assets0.mirraw.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'shobitam.in',
+      },
+      {
+        protocol: 'https',
+        hostname: 'clothsvilla.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'aditiguptaofficial.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'manyavar.scene7.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'bharatreshma.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'pictures.kartmax.in',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ik.imagekit.io',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.sareespalace.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'kisah.in',
+      },
     ],
   },
 };

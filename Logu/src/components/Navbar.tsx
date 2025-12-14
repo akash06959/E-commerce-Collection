@@ -9,7 +9,6 @@ import {
   Heart,
   Menu,
   X,
-  User,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -20,7 +19,7 @@ export default function Navbar() {
   const router = useRouter()
   const { cart } = useCart()
   const { wishlist } = useWishlist()
-  
+
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -48,11 +47,10 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-black shadow-md border-b border-gray-800'
-            : 'bg-black'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+          ? 'bg-brand-900 shadow-md border-b border-brand-800'
+          : 'bg-brand-900'
+          }`}
       >
         <div className="container mx-auto px-4">
           {/* Main Navbar */}
@@ -61,7 +59,7 @@ export default function Navbar() {
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative">
                 <div className="absolute inset-0 bg-white/10 rounded-lg rotate-3 opacity-20 group-hover:rotate-6 transition-transform"></div>
-                <div className="relative bg-white text-black px-3 py-2 rounded-lg font-bold text-lg">
+                <div className="relative bg-white text-brand-900 px-3 py-2 rounded-lg font-bold text-lg">
                   LOGU
                 </div>
               </div>
@@ -117,13 +115,10 @@ export default function Navbar() {
                 )}
               </Link>
 
-              {/* User Icon */}
-              <button className="hidden md:flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-800 transition-colors text-white">
-                <User size={20} />
-              </button>
+
 
               {/* Mobile Menu Button */}
-              <button 
+              <button
                 className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-800 transition-colors text-white"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
@@ -183,7 +178,7 @@ export default function Navbar() {
                   <div className="bg-white text-black px-3 py-2 rounded-lg font-bold text-lg">
                     LOGU
                   </div>
-                  <button 
+                  <button
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-800 text-white"
                   >
@@ -192,29 +187,29 @@ export default function Navbar() {
                 </div>
 
                 <nav className="space-y-1">
-                  <Link 
-                    href="/" 
+                  <Link
+                    href="/"
                     className="block px-4 py-3 text-white font-semibold hover:bg-gray-800 rounded-lg transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Home
                   </Link>
-                  <Link 
-                    href="/shop" 
+                  <Link
+                    href="/shop"
                     className="block px-4 py-3 text-white font-semibold hover:bg-gray-800 rounded-lg transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Shop
                   </Link>
-                  <Link 
-                    href="/shop?gender=Men" 
+                  <Link
+                    href="/shop?gender=Men"
                     className="block px-4 py-3 text-white font-semibold hover:bg-gray-800 rounded-lg transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Men
                   </Link>
-                  <Link 
-                    href="/shop?gender=Women" 
+                  <Link
+                    href="/shop?gender=Women"
                     className="block px-4 py-3 text-white font-semibold hover:bg-gray-800 rounded-lg transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
@@ -225,17 +220,17 @@ export default function Navbar() {
                 <div className="mt-8 pt-8 border-t border-gray-800">
                   <form onSubmit={handleSearch} className="relative mb-4">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                    <input 
-                      type="text" 
-                      placeholder="Search..." 
+                    <input
+                      type="text"
+                      placeholder="Search..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       className="w-full bg-gray-900 pl-10 pr-4 py-3 rounded-lg border border-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
                     />
                   </form>
-                  
-                  <Link 
-                    href="/wishlist" 
+
+                  <Link
+                    href="/wishlist"
                     className="flex items-center justify-between px-4 py-3 text-white font-semibold hover:bg-gray-800 rounded-lg transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
@@ -246,8 +241,8 @@ export default function Navbar() {
                       </span>
                     )}
                   </Link>
-                  <Link 
-                    href="/cart" 
+                  <Link
+                    href="/cart"
                     className="flex items-center justify-between px-4 py-3 text-white font-semibold hover:bg-gray-800 rounded-lg transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >

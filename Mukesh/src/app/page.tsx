@@ -7,8 +7,7 @@ import { ArrowRight } from 'lucide-react'
 import HeroCarousel from '@/components/HeroCarousel'
 import CategoryGrid from '@/components/CategoryGrid'
 import ProductGridCard from "@/components/ProductGridCard";
-
-import { products } from "@/data/products";
+import { useProducts } from '@/context/ProductContext'
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -30,12 +29,12 @@ const staggerContainer = {
 }
 
 export default function Home() {
-  // Custom selection for Trending products
-  // Replacing the first item (Casual Tees) with Leather Purse (id: 9)
-  const trendingProducts = [
-    products.find(p => p.id === 9) || products[0], // Leather Purse
-    ...products.slice(1, 4) // Keeps Denim Jeans, Sneakers, Men's Watches
-  ];
+  const { products } = useProducts()
+  
+  // Get trending products - take first 4 products, filter out any undefined
+  const trendingProducts = products
+    .filter(product => product && product.id !== undefined)
+    .slice(0, 4);
 
   return (
     <main className="bg-white min-h-screen">
@@ -75,11 +74,17 @@ export default function Home() {
             viewport={{ once: true, margin: "-50px" }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
           >
-            {trendingProducts.map((product) => (
-              <motion.div key={product.id} variants={sectionVariants}>
-                <ProductGridCard product={product} />
-              </motion.div>
-            ))}
+            {trendingProducts.length > 0 ? (
+              trendingProducts.map((product) => (
+                <motion.div key={product.id} variants={sectionVariants}>
+                  <ProductGridCard product={product} />
+                </motion.div>
+              ))
+            ) : (
+              <div className="col-span-full text-center py-12 text-gray-500">
+                <p>No products available. Add products through the admin panel.</p>
+              </div>
+            )}
           </motion.div>
 
         </div>

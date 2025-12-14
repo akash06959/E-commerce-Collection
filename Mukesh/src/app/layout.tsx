@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import CartProvider from "../context/CartContext"; 
 import WishlistProvider from "../context/WishlistContext"; 
+import ProductProvider from "../context/ProductContext"; 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Toaster } from "sonner";
@@ -22,15 +23,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} bg-gray-100`}>
-        <CartProvider>
-          <WishlistProvider>
-          <div className="flex flex-col min-h-screen">
-            <Navbar />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </div>
-          </WishlistProvider>
-        </CartProvider>
+        <ProductProvider>
+          <CartProvider>
+            <WishlistProvider>
+            <div className="flex flex-col min-h-screen">
+              <Navbar />
+              <main className="flex-grow">{children}</main>
+              <Footer />
+            </div>
+            </WishlistProvider>
+          </CartProvider>
+        </ProductProvider>
         <Toaster position="top-right" richColors />
       </body>
     </html>

@@ -6,31 +6,42 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 const slides = [
-  // For Him — Light Stone background, Midnight button, Gold accents from the image
+  // Wellness and Relaxations — Natural green theme
   {
     id: 1,
-    image: "https://m.media-amazon.com/images/I/61B-SfifN6L._AC_UY1000_.jpg",
-    title: "Men's Wear",
-    subtitle: "Bold chronographs and precision builds for a premium statement.",
-    cta: "Shop For Men",
-    link: "/shop?gender=Men",
-    bgColor: "bg-[#F0F0F2]",
-    textColor: "text-[#111111]",
-    buttonColor: "bg-[#111111] hover:bg-[#1B263B] text-white",
+    image: "https://vaidyaratnamstore.com/storage/products/TBxJL2GRKsvqH3s9WM5kaxj3qbdSWlkukMKiz57P.jpg",
+    title: "Wellness & Relaxations",
+    subtitle: "Discover ancient ayurvedic remedies for inner peace, stress relief, and holistic wellness. Pure natural ingredients for your daily balance.",
+    cta: "Shop Now",
+    link: "/shop?category=Wellness and Relaxations",
+    bgColor: "bg-[#F0F7F4]",
+    textColor: "text-[#1A3A2E]",
+    buttonColor: "bg-[#2D5F3F] hover:bg-[#1F4A2F] text-white",
   },
-  // For Her — Cream background, Sage/Lavender button
+  // Travel-Friendly Ayurveda — Sage green theme
   {
     id: 2,
-    image: "https://www.carlington.in/cdn/shop/files/Carlington_elite_analog_ladies_watch_CT_2008_silver.jpg?v=1696689717&width=800",
-    title: "Women's Wear",
-    subtitle: "Airy silhouettes and soft metallics for effortless elegance.",
-    cta: "Shop For Women",
-    link: "/shop?gender=Women",
-    bgColor: "bg-[#FDFBF7]",
-    textColor: "text-[#333333]",
-    buttonColor: "bg-[#7C9A92] hover:bg-[#6e8b84] text-white",
+    image: "https://greenpharmacy.co.in/cdn/shop/files/1H7A5239.jpg?v=1732532130&width=1946",
+    title: "Travel-Friendly",
+    subtitle: "Take the power of ayurveda with you. Convenient, portable formulations for wellness on-the-go. Natural solutions wherever life takes you.",
+    cta: "Shop Now",
+    link: "/shop?category=Travel-Friendly Ayurveda",
+    bgColor: "bg-[#F5F9F7]",
+    textColor: "text-[#2C4A3A]",
+    buttonColor: "bg-[#4A7C59] hover:bg-[#3A6B49] text-white",
   },
-  
+  // Skin and Body — Mint green theme
+  {
+    id: 3,
+    image: "https://m.media-amazon.com/images/I/71YG+xuD3CL._AC_UF1000,1000_QL80_.jpg",
+    title: "Skin & Body",
+    subtitle: "Nourish your skin and body with traditional ayurvedic care. Natural oils, herbal extracts, and time-tested formulations for radiant health.",
+    cta: "Shop Now",
+    link: "/shop?category=Skin and Body",
+    bgColor: "bg-[#F2F8F5]",
+    textColor: "text-[#1F3D2E]",
+    buttonColor: "bg-[#3D6B4F] hover:bg-[#2D5B3F] text-white",
+  },
 ]
 
 export default function HeroCarousel() {
@@ -66,8 +77,8 @@ export default function HeroCarousel() {
                 transition={{ duration: 0.5, ease: "easeOut" }}
                 className="max-w-lg"
               >
-                <span className={`inline-block py-1.5 px-4 mb-6 text-xs font-extrabold tracking-widest uppercase rounded-full bg-white/40 backdrop-blur-sm border border-white/20 ${slides[currentIndex].textColor}`}>
-                  New Drop
+                <span className={`inline-block py-1.5 px-4 mb-6 text-xs font-extrabold tracking-widest uppercase rounded-full bg-white/50 backdrop-blur-sm border border-white/30 ${slides[currentIndex].textColor}`}>
+                  Pure Ayurveda
                 </span>
                 <h2 className={`text-5xl md:text-7xl font-black mb-6 leading-[0.95] tracking-tight ${slides[currentIndex].textColor}`}>
                   {slides[currentIndex].title}
@@ -90,7 +101,7 @@ export default function HeroCarousel() {
                   key={index}
                   onClick={() => setCurrentIndex(index)}
                   className={`h-1 rounded-full transition-all duration-500 ${
-                    index === currentIndex ? `w-6 bg-black/80` : `w-2 bg-black/20 hover:bg-black/40`
+                    index === currentIndex ? `w-6 bg-[#2D5F3F]` : `w-2 bg-[#2D5F3F]/30 hover:bg-[#2D5F3F]/50`
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />

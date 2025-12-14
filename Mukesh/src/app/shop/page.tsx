@@ -1,37 +1,55 @@
 'use client'
 
-import { useState, useEffect, ChangeEvent, Suspense } from 'react'
-import { useSearchParams, useRouter } from 'next/navigation'
-import { products, Product } from '@/data/products'
+import { useState, useEffect, useMemo, useRef, ChangeEvent, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { Product } from '@/data/products'
+import { useProducts } from '@/context/ProductContext'
 import ProductCard from '@/components/ProductCard'
 import FilterSidebar from '@/components/FilterSidebar'
 import { Filter, X, Search } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-type GenderTab = 'Men' | 'Women' | 'Kids'
-
 function ShopContent() {
   const searchParams = useSearchParams()
-  const router = useRouter()
+  const { products } = useProducts()
   
   // --- STATE ---
-  const [activeGender, setActiveGender] = useState<GenderTab>('Men')
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([])
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
-  const [price, setPrice] = useState(1000)
   const [showFilters, setShowFilters] = useState(false)
 
-  const categories = ['Casual Wear', 'Sport wear', 'Retro Edition', 'Limited Edition']
+  // Get unique categories from products (safe if products is empty)
+  const categories = products && products.length > 0 
+    ? Array.from(new Set(products.map(p => p.category))) 
+    : []
+
+  // Calculate max price from products (with a buffer, minimum 100)
+  const maxPrice = useMemo(() => {
+    if (products && products.length > 0) {
+      return Math.ceil(Math.max(...products.map(p => p.price)) * 1.2) // 20% buffer
+    }
+    return 100
+  }, [products])
+
+  // Initialize price to a very high value to show all products initially
+  // Will be updated to maxPrice when products load
+  const [price, setPrice] = useState(10000)
+  const priceInitialized = useRef(false)
 
   // --- FILTER LOGIC ---
   const runFilter = (
-    gender: GenderTab,
     cats: string[],
     priceLimit: number,
-    query: string
+    query: string,
+    productsToFilter: Product[] = products
   ) => {
-    let result = products.filter((p) => p.gender === gender)
+    if (!productsToFilter || productsToFilter.length === 0) {
+      setFilteredProducts([])
+      return
+    }
+
+    let result = productsToFilter
 
     if (cats.length > 0) {
       result = result.filter((p) => cats.includes(p.category))
@@ -46,94 +64,99 @@ function ShopContent() {
     setFilteredProducts(result)
   }
 
-  // --- INITIAL LOAD ---
+  // Update price when products load - set to maxPrice to show all products initially
   useEffect(() => {
-    const urlCategory = searchParams.get('category')
-    const urlGender = searchParams.get('gender')
+    if (products && products.length > 0 && maxPrice > 0 && maxPrice !== 100) {
+      // Set price to maxPrice when products first load (only once)
+      if (!priceInitialized.current) {
+        setPrice(maxPrice)
+        priceInitialized.current = true
+      }
+    }
+  }, [maxPrice, products])
 
-    let currentGender = activeGender
-    if (urlGender === 'Men' || urlGender === 'Women' || urlGender === 'Kids') {
-      currentGender = urlGender as GenderTab
-      setActiveGender(currentGender)
+  // --- INITIAL LOAD: Handle URL parameters on mount ---
+  useEffect(() => {
+    if (!products || products.length === 0) return
+
+    const urlCategory = searchParams.get('category')
+    
+    // Handle URL category parameter - check if category exists in products
+    if (urlCategory) {
+      const categoryExists = products.some(p => p.category === urlCategory)
+      if (categoryExists && !selectedCategories.includes(urlCategory)) {
+        setSelectedCategories([urlCategory])
+        setShowFilters(true)
+      }
+    }
+  }, [searchParams]) // Only run when URL changes
+
+  // --- UPDATE FILTERED PRODUCTS WHEN PRODUCTS OR FILTERS CHANGE ---
+  useEffect(() => {
+    if (!products || products.length === 0) {
+      setFilteredProducts([])
+      return
+    }
+
+    const urlCategory = searchParams.get('category')
+    let catsToUse = selectedCategories
+    
+    // Handle URL category parameter - check if category exists in products
+    if (urlCategory) {
+      const categoryExists = products.some(p => p.category === urlCategory)
+      if (categoryExists) {
+        catsToUse = [urlCategory]
+      }
     }
     
-    if (urlCategory && categories.includes(urlCategory)) {
-      setSelectedCategories([urlCategory])
-      setShowFilters(true)
-      runFilter(currentGender, [urlCategory], price, searchQuery)
-    } else {
-      runFilter(currentGender, selectedCategories, price, searchQuery)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]) 
+    // Always run filter when products or filters change
+    // Use current price value to ensure filter runs with latest state
+    runFilter(catsToUse, price, searchQuery, products)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [products, searchParams, selectedCategories, price, searchQuery]) 
 
   // --- HANDLERS ---
-  const handleGenderChange = (gender: GenderTab) => {
-    setActiveGender(gender)
-    runFilter(gender, selectedCategories, price, searchQuery)
-  }
-
   const handleCategoryChange = (category: string, isChecked: boolean) => {
     const newCats = isChecked 
       ? [...selectedCategories, category] 
       : selectedCategories.filter(c => c !== category)
     
     setSelectedCategories(newCats)
-    runFilter(activeGender, newCats, price, searchQuery)
+    runFilter(newCats, price, searchQuery, products)
   }
 
   const handlePriceChange = (val: string) => {
     const p = Number(val)
     setPrice(p)
-    runFilter(activeGender, selectedCategories, p, searchQuery)
+    runFilter(selectedCategories, p, searchQuery, products)
   }
 
   const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
     const q = e.target.value
     setSearchQuery(q)
-    runFilter(activeGender, selectedCategories, price, q)
+    runFilter(selectedCategories, price, q, products)
   }
 
   return (
     <div className="container mx-auto max-w-5xl px-4 py-8 mt-20 min-h-screen">
       
-      {/* --- 1. SMOOTH GENDER TABS --- */}
-      <div className="mb-10 flex justify-center">
-        <div className="inline-flex relative bg-gray-100 p-1.5 rounded-full shadow-inner">
-          {['Men', 'Women', 'Kids'].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => handleGenderChange(tab as GenderTab)}
-              className={`relative z-10 px-10 py-3 text-sm font-bold transition-colors duration-300 ${
-                activeGender === tab ? 'text-black' : 'text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              {activeGender === tab && (
-                <motion.div
-                  layoutId="activeTab"
-                  className="absolute inset-0 bg-white rounded-full shadow-sm"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                />
-              )}
-              <span className="relative z-20">{tab}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* --- 2. HEADER & CONTROLS --- */}
+      {/* --- 1. HEADER & CONTROLS --- */}
       <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <motion.h1 
-            key={activeGender}
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-3xl font-extrabold tracking-tight text-gray-900"
           >
-            {activeGender}&apos;s Collection
+            Shop
           </motion.h1>
           <p className="mt-1 text-sm text-gray-500">
             {filteredProducts.length} items found
+            {process.env.NODE_ENV === 'development' && (
+              <span className="ml-2 text-xs text-gray-400">
+                (Total: {products.length})
+              </span>
+            )}
           </p>
         </div>
 
@@ -156,7 +179,7 @@ function ShopContent() {
             </div>
             <input
               type="text"
-              placeholder={`Search ${activeGender}...`}
+              placeholder="Search products..."
               value={searchQuery}
               onChange={handleSearchChange}
               className="h-full w-full rounded-xl border border-gray-200 bg-white pl-10 pr-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
@@ -196,6 +219,7 @@ function ShopContent() {
                   categories={categories}
                   selectedCategories={selectedCategories}
                   price={price}
+                  maxPrice={maxPrice}
                   onCategoryChange={handleCategoryChange}
                   onPriceChange={handlePriceChange}
                 />
@@ -221,6 +245,7 @@ function ShopContent() {
               categories={categories}
               selectedCategories={selectedCategories}
               price={price}
+              maxPrice={maxPrice}
               onCategoryChange={handleCategoryChange}
               onPriceChange={handlePriceChange}
             />
@@ -255,8 +280,8 @@ function ShopContent() {
                     onClick={() => {
                       setSearchQuery('')
                       setSelectedCategories([])
-                      setPrice(1000)
-                      runFilter(activeGender, [], 1000, '')
+                      setPrice(maxPrice)
+                      runFilter([], maxPrice, '', products)
                     }}
                     className="mt-2 font-medium text-indigo-600 hover:underline"
                   >

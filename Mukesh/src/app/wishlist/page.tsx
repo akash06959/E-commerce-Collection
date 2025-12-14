@@ -3,6 +3,7 @@
 import { useWishlist } from '@/context/WishlistContext'
 import { useCart } from '@/context/CartContext'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Trash2, ShoppingBag } from 'lucide-react'
 import { toast } from 'sonner' // ADDED: Import toast
 
@@ -20,7 +21,7 @@ export default function WishlistPage() {
   const handleAddToCartAndNotify = (product: any) => {
     addToCart(product);
     // Remove from wishlist (optional, but standard UX for "Move to Cart")
-    removeFromWishlist(product.id); 
+    removeFromWishlist(product.id);
     toast.success(`Moved ${product.name} to cart!`, { duration: 2500 });
   }
 
@@ -41,8 +42,15 @@ export default function WishlistPage() {
             <div key={product.id} className="group relative bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all">
               {/* Image */}
               <div className="relative aspect-[4/3] bg-gray-100">
-                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                <button 
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                  unoptimized
+                />
+                <button
                   // UPDATED: Use handler
                   onClick={() => handleRemove(product.id, product.name)}
                   className="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-400 hover:text-red-500 transition-colors shadow-sm"
@@ -58,7 +66,7 @@ export default function WishlistPage() {
                 <p className="text-gray-500 text-sm mb-4">{product.category}</p>
                 <div className="flex items-center justify-between">
                   <span className="text-lg font-bold text-gray-900">${product.price}</span>
-                  <button 
+                  <button
                     // UPDATED: Use handler
                     onClick={() => handleAddToCartAndNotify(product)}
                     className="flex items-center gap-2 bg-black text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-gray-800 transition-colors"
